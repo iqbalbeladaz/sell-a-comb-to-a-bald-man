@@ -38,3 +38,10 @@ writeFileSync(OUT, TEXT, "utf8");
 if (readFileSync(OUT, "utf8") !== TEXT) {
   throw new Error("entry.txt read-back does not match the entry text");
 }
+
+// The gate counts characters, but the leaderboard's Size column counts
+// bytes: confirm the file's byte length is exactly the UTF-8 encoding of
+// the text, so no stray byte (BOM, trailing newline) slips in.
+if (readFileSync(OUT).length !== Buffer.byteLength(TEXT, "utf8")) {
+  throw new Error("entry.txt byte length does not match the entry text");
+}
